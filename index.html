@@ -1450,10 +1450,15 @@
 
     /* ── survey (Google Form in a modal, loaded on first open) ──
        Survey 1 (…1FAIpQLSe9xj3Ru3vRkthyoWMwOWc1F7B45mU-4CNR9Sd_3g1UhucX9A) is closed — only Survey 2 opens. */
-    var SURVEY_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScVAxbIDqR6p-6_AjSpJixTThFGVfOLiTEh3vgCrPDtDSeCww/viewform';
+    /* Survey 2 has one form per language (forms.gle/xa2dpZGxL7SjguAc6 · forms.gle/Tzbqc1AjfGKoJBdB7, resolved
+       to full URLs because the short links drop ?embedded=true on redirect). */
+    var SURVEY_FORM_URL = {
+      ko: 'https://docs.google.com/forms/d/e/1FAIpQLSeKOEmGJcvFHS7Q7PGJGQ3XCUjWYizMbY6heeXqomMWZpvYbQ/viewform',
+      en: 'https://docs.google.com/forms/d/e/1FAIpQLSdqGEY6qRPZV7FXvKm6-p3XH9Jv7FzKkHU32egtFtCobjNSrw/viewform'
+    };
     var surveyModal = document.getElementById('surveyModal');
     var surveyFrame = document.getElementById('surveyFrame');
-    function surveySrc() { return SURVEY_FORM_URL + '?embedded=true&hl=' + currentLang(); }
+    function surveySrc() { var l = currentLang(); return SURVEY_FORM_URL[l] + '?embedded=true&hl=' + l; }
     function openSurvey() {
       var src = surveySrc();
       if (surveyFrame.getAttribute('src') !== src) surveyFrame.setAttribute('src', src);
