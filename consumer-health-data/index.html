@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Healthya Consumer Health Data Privacy Policy</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="canonical" href="https://healthya.app/consumer-health-data/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    /* Healthya 문서 공통 모양(방침 · 약관) — 홈페이지 · 도움말과 같은 토큰: bone 바탕 · ink 글자 · volt 강조 · hot 경고.
+       두 문서의 이 <style> 은 같은 내용이다(하나를 고치면 다른 하나도). 도움말은 .github/build-help-page.mjs 가 같은 토큰을 쓴다. */
+    :root {
+      --bg: #FBFAF6; --bg-top: #E6EFF4; --surface: #F3F1EA; --card: #FFFFFF;
+      --text: #0A0A08; --text-2: #2C2B26; --muted: #66625A;
+      --line: rgba(10,10,8,.12); --line-2: rgba(10,10,8,.06);
+      --accent: #D2FF32; --accent-ink: #0A0A08; --bar: #0A0A08;
+      --hot: #C2410C; --hot-bg: #FFF1E9; --hot-bar: #FF4F1F;
+      --link-line: rgba(10,10,8,.32); --mark: #D2FF32;
+      --header: rgba(251,250,246,.86);
+      --fd: "Bricolage Grotesque", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      --fb: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      --r: 18px; --r-sm: 12px; --pill: 999px; --hh: 64px;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0B0D11; --bg-top: #121A23; --surface: #161A20; --card: #1B1E25;
+      --text: #F4F4F0; --text-2: #DCDBD4; --muted: #A9A69C;
+      --line: rgba(255,255,255,.14); --line-2: rgba(255,255,255,.07);
+      --bar: #D2FF32; --hot: #FF9B73; --hot-bg: #2A1710; --hot-bar: #FF7A50;
+      --link-line: rgba(210,255,50,.55); --mark: rgba(210,255,50,.22);
+      --header: rgba(11,13,17,.82);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg: #0B0D11; --bg-top: #121A23; --surface: #161A20; --card: #1B1E25;
+        --text: #F4F4F0; --text-2: #DCDBD4; --muted: #A9A69C;
+        --line: rgba(255,255,255,.14); --line-2: rgba(255,255,255,.07);
+        --bar: #D2FF32; --hot: #FF9B73; --hot-bg: #2A1710; --hot-bar: #FF7A50;
+        --link-line: rgba(210,255,50,.55); --mark: rgba(210,255,50,.22);
+        --header: rgba(11,13,17,.82);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hh) + 20px); }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0, var(--bg) 520px, var(--bg) 100%) no-repeat, var(--bg);
+      color: var(--text); font-family: var(--fb); font-size: 17px; line-height: 1.75;
+      font-feature-settings: "ss01", "tnum";
+    }
+    :root[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 4px; }
+
+    /* ── 머리 줄 ───────────────────────────── */
+    .site { position: sticky; top: 0; z-index: 20; background: var(--header);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--line-2); }
+    .site-in { max-width: 1180px; margin: 0 auto; padding: 0 24px; min-height: var(--hh);
+      display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .brand { font-family: "Bricolage Grotesque", var(--fb); font-weight: 800; font-size: 19px; letter-spacing: -.06em;
+      color: var(--text); text-decoration: none; margin-right: auto; }
+    .brand em { font-style: normal; color: var(--hot-bar); }
+    .docnav { display: flex; gap: 2px; }
+    .docnav a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+      padding: 7px 12px; border-radius: var(--pill); min-height: 36px; display: inline-flex; align-items: center; }
+    .docnav a:hover { color: var(--text); background: var(--line-2); }
+    .docnav a[aria-current="page"] { color: var(--text); background: var(--line-2); }
+    .controls { display: flex; gap: 8px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--pill); padding: 3px; gap: 2px; background: var(--card); }
+    .seg button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 0; background: transparent;
+      color: var(--muted); border-radius: var(--pill); padding: 4px 12px; min-height: 32px; min-width: 36px; }
+    .seg button:hover { color: var(--text); }
+    .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+    .progress i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--bar); transition: width .1s linear; }
+
+    /* ── 언어 ─────────────────────────────── */
+    [data-lang-block] { display: none; }
+    html[data-lang="en"] [data-lang-block="en"], html[data-lang="ko"] [data-lang-block="ko"],
+    html:not([data-lang]) [data-lang-block="en"] { display: block; }
+    html[data-lang="en"] span[data-lang-block="en"], html[data-lang="ko"] span[data-lang-block="ko"],
+    html:not([data-lang]) span[data-lang-block="en"] { display: inline; }
+
+    /* 앱 전용 요소(예: 데이터 다운로드 링크) — 기본 숨김(fail-closed). 앱 웹뷰가
+       주입하는 html[data-inapp="1"] 일 때만 노출. 공개 웹에서는 절대 보이지 않는다. */
+    .app-only { display: none; }
+    html[data-inapp="1"] .app-only { display: block; }
+    /* 앱이 ?theme= 를 붙여 연 웹뷰 — 홈페이지로 나가는 길(문서 이동 · 아래 링크)은 감춘다 */
+    html[data-embed="app"] .docnav, html[data-embed="app"] .site-foot nav { display: none; }
+    html[data-embed="app"] .brand { pointer-events: none; }
+
+    /* ── 본문 ─────────────────────────────── */
+    main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 96px; }
+    article { max-width: 760px; margin: 0 auto; }
+    h1 { font-family: var(--fd); font-weight: 800; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1;
+      letter-spacing: -.035em; margin: 0 0 16px; text-wrap: balance; }
+    :root[lang="ko"] h1 { font-family: var(--fb); letter-spacing: -.04em; line-height: 1.2; }
+    .meta { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 0 28px; padding: 0 0 22px;
+      border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    h2 { font-size: 23px; font-weight: 750; line-height: 1.35; letter-spacing: -.015em; color: var(--text);
+      margin: 56px 0 14px; padding-top: 36px; border-top: 1px solid var(--line); }
+    article > h2:first-of-type { border-top: 0; padding-top: 0; }
+    h3 { font-size: 18.5px; font-weight: 700; line-height: 1.45; margin: 30px 0 8px; color: var(--text); }
+    p, li { color: var(--text-2); }
+    p { margin: 12px 0; }
+    ul, ol { padding-left: 22px; margin: 12px 0; }
+    li { margin: 6px 0; padding-left: 2px; }
+    li::marker { color: var(--muted); }
+    strong, b { color: var(--text); font-weight: 700; }
+    a { color: var(--text); text-decoration: underline; text-decoration-color: var(--link-line);
+      text-decoration-thickness: 1px; text-underline-offset: 3px; transition: background .15s, text-decoration-color .15s; }
+    article a:hover { background: var(--mark); text-decoration-color: currentColor; border-radius: 3px; }
+    code { font-size: .9em; background: var(--surface); border-radius: 6px; padding: 1px 6px; }
+
+    .callout { position: relative; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r);
+      padding: 18px 22px 18px 26px; margin: 22px 0; }
+    .callout::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--bar); }
+    .callout > :first-child { margin-top: 0; } .callout > :last-child { margin-bottom: 0; }
+    .callout.health, .callout.warn { background: var(--hot-bg); }
+    .callout.health::before, .callout.warn::before { background: var(--hot-bar); }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 18px 0; font-size: 15px; line-height: 1.6;
+      border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--card); }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line-2); color: var(--text-2); }
+    th + th, td + td { border-left: 1px solid var(--line-2); }
+    tr:first-child > th, tr:first-child > td { border-top: 0; }
+    thead th, tr:first-child > th { background: var(--surface); color: var(--text); font-weight: 700; font-size: 14px; }
+    tbody td:first-child { color: var(--text); font-weight: 600; }
+    /* 3칸 표(5항 수탁자)는 휴대폰 폭에 다 들어가지 않는다 — 단어를 쪼개지 않고 이 상자 안에서 가로로 민다(2026-10-30) */
+    .table-scroll { overflow-x: auto; margin: 18px 0; border-radius: var(--r-sm); }
+    .table-scroll > table { margin: 0; }
+
+    /* ── 목차 ─────────────────────────────── */
+    .toc { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; margin: 28px 0 36px; }
+    .toc h2 { border: 0; padding: 0; margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted); }
+    .toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+    .toc li { counter-increment: toc; margin: 0; padding: 0; position: relative; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+    .toc li::before { content: counter(toc, decimal-leading-zero); position: absolute; left: 10px; top: 9px;
+      font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); opacity: .7; }
+    .toc li { padding: 6px 8px 6px 38px; border-radius: 10px; }
+    .toc a { color: var(--muted); text-decoration: none; }
+    .toc a:hover { color: var(--text); }
+    .toc li.on { background: var(--line-2); }
+    .toc li.on::before { color: var(--text); opacity: 1; }
+    .toc a[aria-current="true"] { color: var(--text); font-weight: 650; }
+    @media (min-width: 640px) and (max-width: 999px) { .toc ol { columns: 2; column-gap: 16px; } .toc li { break-inside: avoid; } }
+
+    /* 넓은 화면 — 목차를 본문 왼쪽에 고정(읽기 순서대로 「무엇이 있나」를 먼저 본다). 본문 폭은 760 그대로 */
+    @media (min-width: 1000px) {
+      html[data-lang="en"] article[data-lang-block="en"],
+      html[data-lang="ko"] article[data-lang-block="ko"],
+      html:not([data-lang]) article[data-lang-block="en"] {
+        display: grid; grid-template-columns: 250px minmax(0, 740px); column-gap: 56px; align-items: start; max-width: none;
+      }
+      article > * { grid-column: 2; }
+      article > .toc {
+        grid-column: 1; grid-row: 1 / span 999; position: sticky; top: calc(var(--hh) + 24px);
+        max-height: calc(100vh - var(--hh) - 48px); overflow-y: auto; margin: 0;
+        background: transparent; border: 0; padding: 4px 0; scrollbar-width: thin;
+      }
+      .toc h2 { padding-left: 8px; }
+    }
+
+    /* ── 아래 ─────────────────────────────── */
+    .site-foot { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+    .site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    .site-foot a { color: var(--muted); text-decoration: none; }
+    .site-foot a:hover { color: var(--text); }
+    .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 15; width: 44px; height: 44px; border-radius: var(--pill);
+      border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font: inherit; font-size: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.10); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+    @media (max-width: 720px) {
+      .site-in { padding: 8px 16px; gap: 8px 12px; }
+      /* 폰 — 머리 줄은 한 줄만(문서 사이 이동은 아래 줄 링크) */
+      .docnav { display: none; }
+      :root { --hh: 56px; }
+      main { padding: 28px 16px 72px; }
+      .site-foot { padding: 24px 16px 40px; }
+      body { font-size: 16.5px; }
+      h2 { font-size: 21px; margin-top: 44px; padding-top: 28px; }
+      th, td { padding: 10px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media print {
+      .site, .to-top, .toc, .site-foot { display: none !important; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+      main { padding: 0; } article { display: block !important; max-width: none; }
+      a { color: #000; } h2 { break-after: avoid; } table, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="site-in">
+      <a class="brand" href="/" aria-label="Healthya">HEALTHY<em>A</em></a>
+      <nav class="docnav" aria-label="Documents">
+        <a href="/privacy-policy/"><span data-lang-block="en">Privacy</span><span data-lang-block="ko">개인정보 처리방침</span></a>
+        <a href="/terms-of-service/"><span data-lang-block="en">Terms</span><span data-lang-block="ko">이용약관</span></a>
+        <a href="/help/"><span data-lang-block="en">Help</span><span data-lang-block="ko">도움말</span></a>
+      </nav>
+      <div class="controls" role="toolbar" aria-label="Language and theme">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ko">한국어</button>
+        </div>
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" data-set-theme="light" title="Light">☀</button>
+          <button type="button" data-set-theme="dark" title="Dark">🌙</button>
+          <button type="button" data-set-theme="system" title="System">Auto</button>
+        </div>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <main>
+    <!-- ===================== ENGLISH ===================== -->
+    <article data-lang-block="en">
+    <h1>Healthya Consumer Health Data Privacy Policy</h1>
+    <p class="meta">Applies to: the Healthya app and the healthya.app website · Effective: December 5, 2026 · Last updated: December 14, 2026</p>
+
+    <div class="callout health">
+      <p><strong>About this policy.</strong> Healthya is operated by Deeper Emptiness AI (&ldquo;we&rdquo;). This policy is published under Washington&rsquo;s My Health My Data Act (RCW 19.373) and Nevada&rsquo;s consumer health data law (NRS 603A.400&ndash;603A.550). It covers <em>consumer health data</em> &mdash; personal information that identifies your past, present or future physical or mental health status. Everything else we do with personal information is described in the <a href="../privacy-policy/">Healthya Privacy Policy</a>.</p>
+    </div>
+
+    <h2 id="en-collect">1. Consumer health data we collect</h2>
+    <ul>
+      <li>Meal, medication, hydration, sleep, and exercise records and photos</li>
+      <li>Height and weight you enter yourself (optional), and the meal / snack portion guidance derived from them</li>
+      <li>Measurements imported from a connected health app (optional): sleep, steps, activity, vital signs (heart rate, blood pressure, oxygen, temperature, respiratory rate), blood sugar, weight, body composition, heart-rhythm, breathing and fall alerts and ECG results (category only, no waveform), fitness / gait, and mental-wellness measurements (mindfulness, mood), including up to 12 months of past measurements</li>
+      <li>Physical or emotional state inferred from your conversations with the assistant</li>
+      <li>Your conversations with the assistant (kept as text), the memories it keeps from them, and the daily summaries and weekly / monthly reports written from your records</li>
+      <li>Medication review results (for example interaction or duplicate-medication warnings and dose-time suggestions)</li>
+      <li>Symptoms you report and the general symptom guidance / recommended care setting shown to you</li>
+      <li>Supplement suggestions built from your records (nutrients, grades, target amounts, matching products, and which records were considered)</li>
+      <li>General dietary cautions derived from your medications and latest checkup (for example &ldquo;limit salt&rdquo;)</li>
+      <li>Pill bottle, prescription, and symptom photos (if you upload them)</li>
+      <li>Health-checkup report photos (kept 7 days) and the values, ranges, flags, explanations and trends read from them (optional)</li>
+      <li>Body areas or conditions you mark for follow-along workouts (for example osteoporosis or high blood pressure)</li>
+      <li>Photos and text you keep in your camera history (optional), which can include health information if you photograph something like a prescription or a medical document</li>
+      <li>Voice signals (processed in real time, not stored)</li>
+      <li>A single most-recent precise location, refreshed while the app is open so it is ready if you press the emergency button (optional)</li>
+    </ul>
+
+    <h2 id="en-purposes">2. Why we collect it and how we use it</h2>
+    <ul>
+      <li>Daily health support: recording and showing your meals, medications, water, sleep, exercise and mood, with reminders, daily summaries, health statistics and weekly and monthly reports</li>
+      <li>Conversation with the AI assistant, and its memory of your context</li>
+      <li>Suggestions tailored to your records: meal ideas, <em>Use It Up</em> dishes, supplement information, checkup explanations, symptom guidance and the camera&rsquo;s explanations (informational only, not a diagnosis)</li>
+      <li>Emergency support: first-aid reference, the emergency call button, and alerts to your linked family (optional)</li>
+      <li>Family space: showing the family members you choose the items you share with them (optional)</li>
+    </ul>
+    <p><strong>How we process it.</strong> We store it under your account on our servers, protected by access controls and row-level security; AI and text-recognition providers analyse it on our behalf; and we show it to you and, where you choose, to your linked family. We do not use consumer health data for advertising, we do not sell it, and we do not use it to train AI models.</p>
+
+    <h2 id="en-sources">3. Sources</h2>
+    <ul>
+      <li>You: what you enter, say, photograph or upload</li>
+      <li>Your phone&rsquo;s microphone, with your voice-conversation consent and microphone permission</li>
+      <li>A connected health app (Apple Health or Google Health Connect), with your permission</li>
+      <li>Your phone&rsquo;s location, with your permission (for the emergency location)</li>
+      <li>Notes a linked family member leaves on your medication reviews</li>
+      <li>Results produced by our software and our AI providers from the above</li>
+    </ul>
+
+    <h2 id="en-share">4. Consumer health data we share</h2>
+    <p><strong>With service providers acting for us.</strong> Any of the categories in section 1 can be processed by our service providers as needed to run the service &mdash; AI analysis, text recognition, storage and notification delivery. Each handles it under its own terms. The providers are listed by name in <a href="../privacy-policy/#en-sharing">section 5 of the Privacy Policy</a>.</p>
+    <p><strong>With third parties, only at your direction.</strong></p>
+    <ul>
+      <li>Family members you link with in the Family space receive the items you choose to share with each of them: your health activities (meals, exercise, medication, hydration, sleep, reminder schedule, goal progress, device health measurements and alerts, AI daily summaries, and weekly and monthly reports) and, for 24 hours after you press the emergency button, your most recent precise location. See <a href="../privacy-policy/#en-family">section 6 of the Privacy Policy</a>.</li>
+    </ul>
+    <p>We do not share consumer health data with advertisers or data brokers. When you tap <em>Watch video</em> on a condition video, YouTube can see which public video you opened; until you tap, nothing is sent to YouTube.</p>
+
+    <h2 id="en-third">5. Third parties and affiliates with whom we share</h2>
+    <ul>
+      <li><strong>Affiliates:</strong> none. We do not share consumer health data with any affiliated company.</li>
+      <li><strong>Linked family members:</strong> the people you link with in the Family space.</li>
+      <li><strong>Video platform:</strong> YouTube (Google LLC) &mdash; which condition video you open, only when you tap <em>Watch video</em>.</li>
+    </ul>
+
+    <h2 id="en-rights">6. Your rights and how to exercise them</h2>
+    <ul>
+      <li><strong>Confirm and access.</strong> You can confirm whether we collect, share or sell your consumer health data and get a copy of it &mdash; in the app, open the Privacy policy and tap <em>Request a copy of my data (download)</em> at the end, or email us. To get a list of all third parties and affiliates with whom we have shared it, with a way to contact them, email us.</li>
+      <li><strong>Withdraw consent.</strong> Turn any item off in <em>Settings › Privacy &amp; security › Data use consent</em>; family-sharing items are under <em>Sharing by family member</em>.</li>
+      <li><strong>Delete.</strong> In <em>Settings</em>, <em>Erase my records</em> (keeps your account) or <em>Delete account</em>; both take effect after a 7-day period during which you can cancel. After turning the health app connection off, <em>Settings › Health app</em> lets you erase the imported records immediately. You can also email us. When we delete, we erase the data from our own database and file storage, and the backups our hosting provider keeps are overwritten within 7 days. Short-term copies that some service providers keep to process a request or for security and abuse monitoring expire on the provider&rsquo;s own schedule under its terms (see section 5 of the Privacy Policy). A linked family member can no longer see the data.</li>
+      <li><strong>Review and correct.</strong> Change what you entered in the app; to correct anything else, email us.</li>
+      <li><strong>How to send a request.</strong> Email <a href="mailto:hello@healthya.app">hello@healthya.app</a> (subject line: [Rights Request]). We confirm a request against the phone number or security email on the account before acting.</li>
+      <li><strong>When we answer.</strong> Without undue delay and within 45 days of receiving your request. If we need more time, we tell you within those 45 days and may take up to 45 more.</li>
+      <li><strong>Appeal.</strong> If we decline a request, email <a href="mailto:hello@healthya.app">hello@healthya.app</a> (subject line: [Appeal]). We answer in writing within 45 days. If we deny the appeal, you may submit a complaint to the Attorney General of your state &mdash; Washington residents at <a href="https://www.atg.wa.gov/file-complaint">www.atg.wa.gov/file-complaint</a>, Nevada residents to the Nevada Attorney General.</li>
+      <li><strong>No retaliation.</strong> We do not treat you differently for exercising these rights.</li>
+    </ul>
+
+    <h2 id="en-changes">7. Changes to this policy</h2>
+    <p>We notify you of material changes in the app (and by email if we have your address) at least 15 days before they take effect. Before we collect, use or share a category of consumer health data that this policy does not describe, we ask for your consent in the app.</p>
+
+    <h2 id="en-contact">8. Contact</h2>
+    <ul>
+      <li>Deeper Emptiness AI &mdash; <a href="mailto:hello@healthya.app">hello@healthya.app</a></li>
+    </ul>
+    </article>
+
+    <!-- ===================== 한국어 ===================== -->
+    <article data-lang-block="ko">
+    <h1>Healthya 소비자 건강정보 처리방침</h1>
+    <p class="meta">적용 대상: Healthya 앱과 healthya.app 웹사이트 · 시행일: 2026년 12월 5일 · 최종 수정: 2026년 12월 14일</p>
+
+    <div class="callout health">
+      <p><strong>이 방침에 대하여.</strong> Healthya 는 Deeper Emptiness AI(이하 &ldquo;당사&rdquo;)가 운영합니다. 이 방침은 워싱턴주 My Health My Data Act(RCW 19.373)와 네바다주 소비자 건강정보법(NRS 603A.400&ndash;603A.550)에 따라 게시합니다. 대상은 <em>소비자 건강정보</em> &mdash; 회원님의 과거·현재·미래의 신체적 또는 정신적 건강 상태를 나타내는 개인정보 &mdash; 입니다. 그 밖의 개인정보 처리는 <a href="../privacy-policy/?lang=ko">Healthya 개인정보처리방침</a>에 적혀 있습니다.</p>
+    </div>
+
+    <h2 id="ko-collect">1. 수집하는 소비자 건강정보</h2>
+    <ul>
+      <li>식사·복약·수분·수면·운동 기록과 사진</li>
+      <li>직접 입력한 키·몸무게(선택)와 이로부터 계산한 식사·간식 양 안내</li>
+      <li>연동한 건강 앱에서 가져온 측정값(선택): 수면, 걸음, 활동, 활력징후(심박·혈압·산소·체온·호흡수), 혈당, 체중, 몸의 구성, 심장 리듬·호흡·넘어짐 알림과 심전도 결과(분류만, 파형 제외), 체력·보행, 정신건강(마음챙김·기분) — 지난 12개월까지의 과거 측정값 포함</li>
+      <li>도우미와의 대화에서 추론된 신체·정서 상태</li>
+      <li>도우미와의 대화(글로 보관), 그 대화에서 도우미가 기억하는 내용, 기록으로 쓴 하루 요약과 주간·월간 리포트</li>
+      <li>복약 검토 결과(예: 상호작용·중복 약 경고와 복용 시각 제안)</li>
+      <li>말씀하신 증상과, 보여 드린 일반적인 증상 안내·권장 진료 수준</li>
+      <li>회원님 기록으로 만든 영양제 추천(성분·등급·목표 용량·맞는 상품·참고한 기록)</li>
+      <li>복용 중인 약과 최근 검진에서 도출한 일반적인 식사 주의 사항(예: &ldquo;짜게 먹지 않기&rdquo;)</li>
+      <li>약통·처방전·증상 사진(올리신 경우)</li>
+      <li>건강검진 결과서 사진(7일 보관)과 거기서 읽어 낸 수치·범위·판정·설명·추이(선택)</li>
+      <li>따라 하는 운동을 위해 표시하신 불편한 부위나 질환(예: 골다공증, 고혈압)</li>
+      <li>카메라 기록에 남기신 사진과 글(선택) — 처방전이나 의료 문서를 찍으셨다면 건강정보가 들어 있을 수 있습니다</li>
+      <li>음성 신호(실시간 처리, 저장하지 않음)</li>
+      <li>응급 버튼을 누를 때를 대비해 앱이 열려 있는 동안 갱신하는 가장 최근의 정밀 위치 1건(선택)</li>
+    </ul>
+
+    <h2 id="ko-purposes">2. 수집하는 이유와 이용 방법</h2>
+    <ul>
+      <li>매일의 건강 관리: 식사·복약·물·수면·운동·기분을 기록해 보여 드리고, 알림·하루 요약·건강 통계·주간/월간 리포트를 제공합니다</li>
+      <li>AI 도우미와의 대화와, 도우미의 맥락 기억</li>
+      <li>회원님 기록에 맞춘 제안: 식사 추천, <em>냉장고 비우기</em>의 음식, 영양제 정보, 검진 설명, 증상 안내, 카메라 해설(참고용이며 진단이 아닙니다)</li>
+      <li>응급 지원: 응급처치 안내, 응급 전화 버튼, 연결된 가족에 대한 알림(선택)</li>
+      <li>가족 공간: 회원님이 고른 가족에게 공유하신 항목을 보여 주기(선택)</li>
+    </ul>
+    <p><strong>처리 방식.</strong> 당사 서버의 회원님 계정에 접근 통제와 행 수준 보안을 적용해 저장하고, AI·문자 인식 제공자가 당사를 대신해 분석하며, 회원님과 (고르신 경우) 연결된 가족에게 보여 드립니다. 소비자 건강정보를 광고에 쓰지 않고, 판매하지 않으며, AI 모델 학습에 쓰지 않습니다.</p>
+
+    <h2 id="ko-sources">3. 수집 출처</h2>
+    <ul>
+      <li>회원님: 입력하거나 말씀하시거나 찍거나 올리신 것</li>
+      <li>휴대폰 마이크(음성 대화 동의와 마이크 권한이 있을 때)</li>
+      <li>연동한 건강 앱(Apple 건강 또는 Google Health Connect) — 권한을 주신 경우</li>
+      <li>휴대폰의 위치 — 권한을 주신 경우(응급 위치)</li>
+      <li>연결된 가족이 회원님의 복약 검토에 남긴 메모</li>
+      <li>위 정보로 당사 소프트웨어와 AI 제공자가 만든 결과</li>
+    </ul>
+
+    <h2 id="ko-share">4. 공유하는 소비자 건강정보</h2>
+    <p><strong>당사를 대신하는 서비스 제공자.</strong> 1항의 모든 종류가 서비스 운영에 필요한 범위에서 서비스 제공자에게 처리될 수 있습니다 &mdash; AI 분석, 문자 인식, 저장, 알림 전달. 각 제공자는 자기 약관에 따라 이를 처리합니다. 제공자의 이름은 <a href="../privacy-policy/?lang=ko#ko-sharing">개인정보처리방침 5항</a>에 있습니다.</p>
+    <p><strong>제3자 — 회원님이 정하신 경우에만.</strong></p>
+    <ul>
+      <li>가족 공간에서 연결한 가족은, 그 가족마다 공유하기로 고르신 항목을 받습니다: 건강 활동(식사, 운동, 복약, 수분, 수면, 알림 일정, 목표 진행, 기기 건강 측정값과 알림, AI 하루 요약, 주간·월간 리포트), 그리고 응급 버튼을 누른 뒤 24시간 동안의 가장 최근 정밀 위치. <a href="../privacy-policy/?lang=ko#ko-family">개인정보처리방침 6항</a> 참조.</li>
+    </ul>
+    <p>소비자 건강정보를 광고주나 데이터 브로커와 공유하지 않습니다. 병명 영상에서 <em>영상 보기</em>를 누르시면 YouTube 는 어떤 공개 영상을 여셨는지 알 수 있으며, 누르시기 전에는 YouTube 로 아무것도 가지 않습니다.</p>
+
+    <h2 id="ko-third">5. 공유하는 제3자와 계열사</h2>
+    <ul>
+      <li><strong>계열사:</strong> 없음. 당사는 어떤 계열사와도 소비자 건강정보를 공유하지 않습니다.</li>
+      <li><strong>연결된 가족:</strong> 가족 공간에서 연결하신 분들.</li>
+      <li><strong>영상 플랫폼:</strong> YouTube(Google LLC) &mdash; <em>영상 보기</em>를 누르신 병명 영상이 무엇인지(누르실 때만).</li>
+    </ul>
+
+    <h2 id="ko-rights">6. 회원님의 권리와 행사 방법</h2>
+    <ul>
+      <li><strong>확인·열람.</strong> 당사가 회원님의 소비자 건강정보를 수집·공유·판매하는지 확인하고 그 사본을 받으실 수 있습니다 &mdash; 앱에서는 개인정보 처리방침 화면 맨 끝의 <em>내 데이터 사본 요청(다운로드)</em>을 누르시거나, 이메일로 요청하세요. 공유한 모든 제3자·계열사의 목록(연락 수단 포함)은 이메일로 요청하세요.</li>
+      <li><strong>동의 철회.</strong> <em>설정 › 개인정보 · 보안 › 데이터 활용 동의</em>에서 항목별로 끄실 수 있습니다. 가족 공유 항목은 <em>가족별 공유</em>에 있습니다.</li>
+      <li><strong>삭제.</strong> <em>설정</em>의 <em>내 기록 삭제</em>(계정 유지) 또는 <em>계정 삭제</em> — 둘 다 취소할 수 있는 7일 뒤에 실행됩니다. 건강 앱 연동을 끄신 뒤에는 <em>설정 › 건강 앱</em>에서 가져온 기록을 바로 지울 수 있습니다. 이메일로도 요청하실 수 있습니다. 삭제할 때에는 당사 데이터베이스와 파일 저장소에서 지우며, 호스팅 제공자가 보관하는 백업은 7일 안에 덮어써집니다. 일부 서비스 제공자가 요청을 처리하거나 보안·남용 감시를 위해 짧게 두는 사본은 각 제공자의 약관에 따른 일정으로 만료됩니다(개인정보처리방침 5항). 연결된 가족은 그 정보를 더 볼 수 없게 됩니다.</li>
+      <li><strong>검토·정정.</strong> 직접 입력하신 내용은 앱에서 고치시고, 그 밖의 정정은 이메일로 요청하세요.</li>
+      <li><strong>요청 방법.</strong> <a href="mailto:hello@healthya.app">hello@healthya.app</a>(제목: [Rights Request])으로 보내 주세요. 처리 전에 계정의 전화번호나 보안 이메일과 대조해 본인을 확인합니다.</li>
+      <li><strong>답변 기한.</strong> 지체 없이, 요청을 받은 날부터 45일 이내에 답합니다. 시간이 더 필요하면 그 45일 안에 알려 드리고 45일까지 연장할 수 있습니다.</li>
+      <li><strong>이의 제기.</strong> 요청이 거절되면 <a href="mailto:hello@healthya.app">hello@healthya.app</a>(제목: [Appeal])으로 이의를 제기하세요. 45일 이내에 서면으로 답합니다. 이의가 받아들여지지 않으면 거주하시는 주의 법무장관에게 민원을 내실 수 있습니다 &mdash; 워싱턴주 거주자는 <a href="https://www.atg.wa.gov/file-complaint">www.atg.wa.gov/file-complaint</a>, 네바다주 거주자는 네바다주 법무장관에게 내실 수 있습니다.</li>
+      <li><strong>불이익 금지.</strong> 권리를 행사하셨다고 다르게 대하지 않습니다.</li>
+    </ul>
+
+    <h2 id="ko-changes">7. 방침 변경</h2>
+    <p>중요한 변경은 시행 15일 전까지 앱에서(이메일 주소가 있으면 이메일로도) 알려 드립니다. 이 방침에 적지 않은 종류의 소비자 건강정보를 수집·이용·공유하기 전에는 앱에서 동의를 받습니다.</p>
+
+    <h2 id="ko-contact">8. 문의</h2>
+    <ul>
+      <li>Deeper Emptiness AI &mdash; <a href="mailto:hello@healthya.app">hello@healthya.app</a></li>
+    </ul>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <nav aria-label="Legal">
+      <a href="/"><span data-lang-block="en">Home</span><span data-lang-block="ko">홈</span></a>
+      <a href="/privacy-policy/"><span data-lang-block="en">Privacy policy</span><span data-lang-block="ko">개인정보 처리방침</span></a>
+      <a href="/terms-of-service/"><span data-lang-block="en">Terms of service</span><span data-lang-block="ko">이용약관</span></a>
+      <a href="/consumer-health-data/"><span data-lang-block="en">Consumer Health Data Privacy Policy</span><span data-lang-block="ko">소비자 건강정보 처리방침</span></a>
+      <a href="/ai-safety/"><span data-lang-block="en">AI safety</span><span data-lang-block="ko">AI 안전</span></a>
+      <a href="/account-deletion/"><span data-lang-block="en">Account deletion</span><span data-lang-block="ko">계정 삭제</span></a>
+      <a href="/help/"><span data-lang-block="en">Help &amp; contact</span><span data-lang-block="ko">도움말 · 문의</span></a>
+    </nav>
+    <span>Deeper Emptiness AI · <a href="mailto:hello@healthya.app">hello@healthya.app</a></span>
+  </footer>
+  <button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var params = new URLSearchParams(location.search);
+      var store = {
+        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      };
+      function setActive(attr, value) {
+        var nodes = document.querySelectorAll('[' + attr + ']');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].setAttribute('aria-pressed', nodes[i].getAttribute(attr) === value ? 'true' : 'false');
+        }
+      }
+      function applyTheme(mode) {
+        if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+        else root.removeAttribute('data-theme');
+        setActive('data-set-theme', mode);
+      }
+      var qpTheme = params.get('theme');
+      var themeMode = (qpTheme === 'light' || qpTheme === 'dark' || qpTheme === 'system')
+        ? qpTheme : (store.get('healthia-doc-theme') || 'system');
+      applyTheme(themeMode);
+      function browserLang() { return (navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+      function applyLang(l) { root.setAttribute('data-lang', l); root.setAttribute('lang', l); setActive('data-set-lang', l); }
+      var qpLang = params.get('lang');
+      var lang = (qpLang === 'ko' || qpLang === 'en') ? qpLang : (store.get('healthia-doc-lang') || browserLang());
+      applyLang(lang);
+      function wire(attr, key, apply) {
+        var nodes = document.querySelectorAll('[' + attr + ']');
+        for (var i = 0; i < nodes.length; i++) {
+          (function (node) { node.addEventListener('click', function () { var v = node.getAttribute(attr); store.set(key, v); apply(v); }); })(nodes[i]);
+        }
+      }
+      wire('data-set-theme', 'healthia-doc-theme', applyTheme);
+      wire('data-set-lang', 'healthia-doc-lang', applyLang);
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      // 앱은 ?theme= 를 붙여 웹뷰로 연다(packages/core legal-urls withLegalDocPreferences) — 그때는 홈페이지로 나가는 길을 감춘다
+      if (new URLSearchParams(location.search).has('theme')) root.setAttribute('data-embed', 'app');
+      var bar = document.querySelector('.progress');
+      var top = document.querySelector('.to-top');
+      top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      function article() { return document.querySelector('article[data-lang-block="' + (root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en') + '"]'); }
+      function targets(a) {
+        var links = a.querySelectorAll('.toc a[href^="#"]'), out = [];
+        for (var i = 0; i < links.length; i++) {
+          var el = document.getElementById(links[i].getAttribute('href').slice(1));
+          if (el) out.push({ link: links[i], el: el });
+        }
+        return out;
+      }
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var h = document.documentElement.scrollHeight - innerHeight;
+        root.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : '0');
+        top.classList.toggle('show', scrollY > 900);
+        var a = article(); if (!a) return;
+        var list = targets(a), line = 120, current = null;
+        for (var i = 0; i < list.length; i++) if (list[i].el.getBoundingClientRect().top <= line) current = list[i].link;
+        for (var j = 0; j < list.length; j++) {
+          var on = list[j].link === current;
+          list[j].link.setAttribute('aria-current', on ? 'true' : 'false');
+          var li = list[j].link.closest('li');
+          if (li) li.classList.toggle('on', li.querySelector('a[aria-current="true"]') !== null);
+        }
+      }
+      function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      addEventListener('scroll', request, { passive: true });
+      addEventListener('resize', request);
+      document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-set-lang]')) setTimeout(request, 0); });
+      update();
+    })();
+  </script>
+</body>
+</html>

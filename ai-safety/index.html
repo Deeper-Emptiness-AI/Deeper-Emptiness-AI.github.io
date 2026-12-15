@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Healthya AI Safety: Self-Harm and Crisis Response</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="canonical" href="https://healthya.app/ai-safety/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    /* Healthya 문서 공통 모양(방침 · 약관) — 홈페이지 · 도움말과 같은 토큰: bone 바탕 · ink 글자 · volt 강조 · hot 경고.
+       두 문서의 이 <style> 은 같은 내용이다(하나를 고치면 다른 하나도). 도움말은 .github/build-help-page.mjs 가 같은 토큰을 쓴다. */
+    :root {
+      --bg: #FBFAF6; --bg-top: #E6EFF4; --surface: #F3F1EA; --card: #FFFFFF;
+      --text: #0A0A08; --text-2: #2C2B26; --muted: #66625A;
+      --line: rgba(10,10,8,.12); --line-2: rgba(10,10,8,.06);
+      --accent: #D2FF32; --accent-ink: #0A0A08; --bar: #0A0A08;
+      --hot: #C2410C; --hot-bg: #FFF1E9; --hot-bar: #FF4F1F;
+      --link-line: rgba(10,10,8,.32); --mark: #D2FF32;
+      --header: rgba(251,250,246,.86);
+      --fd: "Bricolage Grotesque", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      --fb: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      --r: 18px; --r-sm: 12px; --pill: 999px; --hh: 64px;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0B0D11; --bg-top: #121A23; --surface: #161A20; --card: #1B1E25;
+      --text: #F4F4F0; --text-2: #DCDBD4; --muted: #A9A69C;
+      --line: rgba(255,255,255,.14); --line-2: rgba(255,255,255,.07);
+      --bar: #D2FF32; --hot: #FF9B73; --hot-bg: #2A1710; --hot-bar: #FF7A50;
+      --link-line: rgba(210,255,50,.55); --mark: rgba(210,255,50,.22);
+      --header: rgba(11,13,17,.82);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg: #0B0D11; --bg-top: #121A23; --surface: #161A20; --card: #1B1E25;
+        --text: #F4F4F0; --text-2: #DCDBD4; --muted: #A9A69C;
+        --line: rgba(255,255,255,.14); --line-2: rgba(255,255,255,.07);
+        --bar: #D2FF32; --hot: #FF9B73; --hot-bg: #2A1710; --hot-bar: #FF7A50;
+        --link-line: rgba(210,255,50,.55); --mark: rgba(210,255,50,.22);
+        --header: rgba(11,13,17,.82);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hh) + 20px); }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0, var(--bg) 520px, var(--bg) 100%) no-repeat, var(--bg);
+      color: var(--text); font-family: var(--fb); font-size: 17px; line-height: 1.75;
+      font-feature-settings: "ss01", "tnum";
+    }
+    :root[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; border-radius: 4px; }
+
+    /* ── 머리 줄 ───────────────────────────── */
+    .site { position: sticky; top: 0; z-index: 20; background: var(--header);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+      border-bottom: 1px solid var(--line-2); }
+    .site-in { max-width: 1180px; margin: 0 auto; padding: 0 24px; min-height: var(--hh);
+      display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+    .brand { font-family: "Bricolage Grotesque", var(--fb); font-weight: 800; font-size: 19px; letter-spacing: -.06em;
+      color: var(--text); text-decoration: none; margin-right: auto; }
+    .brand em { font-style: normal; color: var(--hot-bar); }
+    .docnav { display: flex; gap: 2px; }
+    .docnav a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none;
+      padding: 7px 12px; border-radius: var(--pill); min-height: 36px; display: inline-flex; align-items: center; }
+    .docnav a:hover { color: var(--text); background: var(--line-2); }
+    .docnav a[aria-current="page"] { color: var(--text); background: var(--line-2); }
+    .controls { display: flex; gap: 8px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--pill); padding: 3px; gap: 2px; background: var(--card); }
+    .seg button { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 0; background: transparent;
+      color: var(--muted); border-radius: var(--pill); padding: 4px 12px; min-height: 32px; min-width: 36px; }
+    .seg button:hover { color: var(--text); }
+    .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+    .progress i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--bar); transition: width .1s linear; }
+
+    /* ── 언어 ─────────────────────────────── */
+    [data-lang-block] { display: none; }
+    html[data-lang="en"] [data-lang-block="en"], html[data-lang="ko"] [data-lang-block="ko"],
+    html:not([data-lang]) [data-lang-block="en"] { display: block; }
+    html[data-lang="en"] span[data-lang-block="en"], html[data-lang="ko"] span[data-lang-block="ko"],
+    html:not([data-lang]) span[data-lang-block="en"] { display: inline; }
+
+    /* 앱 전용 요소(예: 데이터 다운로드 링크) — 기본 숨김(fail-closed). 앱 웹뷰가
+       주입하는 html[data-inapp="1"] 일 때만 노출. 공개 웹에서는 절대 보이지 않는다. */
+    .app-only { display: none; }
+    html[data-inapp="1"] .app-only { display: block; }
+    /* 앱이 ?theme= 를 붙여 연 웹뷰 — 홈페이지로 나가는 길(문서 이동 · 아래 링크)은 감춘다 */
+    html[data-embed="app"] .docnav, html[data-embed="app"] .site-foot nav { display: none; }
+    html[data-embed="app"] .brand { pointer-events: none; }
+
+    /* ── 본문 ─────────────────────────────── */
+    main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 96px; }
+    article { max-width: 760px; margin: 0 auto; }
+    h1 { font-family: var(--fd); font-weight: 800; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1;
+      letter-spacing: -.035em; margin: 0 0 16px; text-wrap: balance; }
+    :root[lang="ko"] h1 { font-family: var(--fb); letter-spacing: -.04em; line-height: 1.2; }
+    .meta { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 0 28px; padding: 0 0 22px;
+      border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    h2 { font-size: 23px; font-weight: 750; line-height: 1.35; letter-spacing: -.015em; color: var(--text);
+      margin: 56px 0 14px; padding-top: 36px; border-top: 1px solid var(--line); }
+    article > h2:first-of-type { border-top: 0; padding-top: 0; }
+    h3 { font-size: 18.5px; font-weight: 700; line-height: 1.45; margin: 30px 0 8px; color: var(--text); }
+    p, li { color: var(--text-2); }
+    p { margin: 12px 0; }
+    ul, ol { padding-left: 22px; margin: 12px 0; }
+    li { margin: 6px 0; padding-left: 2px; }
+    li::marker { color: var(--muted); }
+    strong, b { color: var(--text); font-weight: 700; }
+    a { color: var(--text); text-decoration: underline; text-decoration-color: var(--link-line);
+      text-decoration-thickness: 1px; text-underline-offset: 3px; transition: background .15s, text-decoration-color .15s; }
+    article a:hover { background: var(--mark); text-decoration-color: currentColor; border-radius: 3px; }
+    code { font-size: .9em; background: var(--surface); border-radius: 6px; padding: 1px 6px; }
+
+    .callout { position: relative; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r);
+      padding: 18px 22px 18px 26px; margin: 22px 0; }
+    .callout::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--bar); }
+    .callout > :first-child { margin-top: 0; } .callout > :last-child { margin-bottom: 0; }
+    .callout.health, .callout.warn { background: var(--hot-bg); }
+    .callout.health::before, .callout.warn::before { background: var(--hot-bar); }
+
+    table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 18px 0; font-size: 15px; line-height: 1.6;
+      border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--card); }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line-2); color: var(--text-2); }
+    th + th, td + td { border-left: 1px solid var(--line-2); }
+    tr:first-child > th, tr:first-child > td { border-top: 0; }
+    thead th, tr:first-child > th { background: var(--surface); color: var(--text); font-weight: 700; font-size: 14px; }
+    tbody td:first-child { color: var(--text); font-weight: 600; }
+    /* 3칸 표(5항 수탁자)는 휴대폰 폭에 다 들어가지 않는다 — 단어를 쪼개지 않고 이 상자 안에서 가로로 민다(2026-10-30) */
+    .table-scroll { overflow-x: auto; margin: 18px 0; border-radius: var(--r-sm); }
+    .table-scroll > table { margin: 0; }
+
+    /* ── 목차 ─────────────────────────────── */
+    .toc { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; margin: 28px 0 36px; }
+    .toc h2 { border: 0; padding: 0; margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--muted); }
+    .toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+    .toc li { counter-increment: toc; margin: 0; padding: 0; position: relative; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+    .toc li::before { content: counter(toc, decimal-leading-zero); position: absolute; left: 10px; top: 9px;
+      font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); opacity: .7; }
+    .toc li { padding: 6px 8px 6px 38px; border-radius: 10px; }
+    .toc a { color: var(--muted); text-decoration: none; }
+    .toc a:hover { color: var(--text); }
+    .toc li.on { background: var(--line-2); }
+    .toc li.on::before { color: var(--text); opacity: 1; }
+    .toc a[aria-current="true"] { color: var(--text); font-weight: 650; }
+    @media (min-width: 640px) and (max-width: 999px) { .toc ol { columns: 2; column-gap: 16px; } .toc li { break-inside: avoid; } }
+
+    /* 넓은 화면 — 목차를 본문 왼쪽에 고정(읽기 순서대로 「무엇이 있나」를 먼저 본다). 본문 폭은 760 그대로 */
+    @media (min-width: 1000px) {
+      html[data-lang="en"] article[data-lang-block="en"],
+      html[data-lang="ko"] article[data-lang-block="ko"],
+      html:not([data-lang]) article[data-lang-block="en"] {
+        display: grid; grid-template-columns: 250px minmax(0, 740px); column-gap: 56px; align-items: start; max-width: none;
+      }
+      article > * { grid-column: 2; }
+      article > .toc {
+        grid-column: 1; grid-row: 1 / span 999; position: sticky; top: calc(var(--hh) + 24px);
+        max-height: calc(100vh - var(--hh) - 48px); overflow-y: auto; margin: 0;
+        background: transparent; border: 0; padding: 4px 0; scrollbar-width: thin;
+      }
+      .toc h2 { padding-left: 8px; }
+    }
+
+    /* ── 아래 ─────────────────────────────── */
+    .site-foot { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+    .site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    .site-foot a { color: var(--muted); text-decoration: none; }
+    .site-foot a:hover { color: var(--text); }
+    .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 15; width: 44px; height: 44px; border-radius: var(--pill);
+      border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font: inherit; font-size: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.10); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+
+    @media (max-width: 720px) {
+      .site-in { padding: 8px 16px; gap: 8px 12px; }
+      /* 폰 — 머리 줄은 한 줄만(문서 사이 이동은 아래 줄 링크) */
+      .docnav { display: none; }
+      :root { --hh: 56px; }
+      main { padding: 28px 16px 72px; }
+      .site-foot { padding: 24px 16px 40px; }
+      body { font-size: 16.5px; }
+      h2 { font-size: 21px; margin-top: 44px; padding-top: 28px; }
+      th, td { padding: 10px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media print {
+      .site, .to-top, .toc, .site-foot { display: none !important; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+      main { padding: 0; } article { display: block !important; max-width: none; }
+      a { color: #000; } h2 { break-after: avoid; } table, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="site-in">
+      <a class="brand" href="/" aria-label="Healthya">HEALTHY<em>A</em></a>
+      <nav class="docnav" aria-label="Documents">
+        <a href="/privacy-policy/"><span data-lang-block="en">Privacy</span><span data-lang-block="ko">개인정보 처리방침</span></a>
+        <a href="/terms-of-service/"><span data-lang-block="en">Terms</span><span data-lang-block="ko">이용약관</span></a>
+        <a href="/help/"><span data-lang-block="en">Help</span><span data-lang-block="ko">도움말</span></a>
+      </nav>
+      <div class="controls" role="toolbar" aria-label="Language and theme">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ko">한국어</button>
+        </div>
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" data-set-theme="light" title="Light">☀</button>
+          <button type="button" data-set-theme="dark" title="Dark">🌙</button>
+          <button type="button" data-set-theme="system" title="System">Auto</button>
+        </div>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </header>
+
+  <main>
+    <!-- ===================== ENGLISH ===================== -->
+    <article data-lang-block="en">
+    <h1>Healthya AI Safety: Self-Harm and Crisis Response</h1>
+    <p class="meta">Applies to: the AI assistant in the Healthya app · Last updated: December 5, 2026</p>
+
+    <div class="callout warn">
+      <p><strong>If you are in immediate danger, call 911 (United States) or your local emergency number now.</strong> In the United States you can call or text <strong>988</strong> (988 Suicide &amp; Crisis Lifeline) at any time, day or night; in South Korea, the suicide-prevention line <strong>109</strong> answers 24 hours a day. Healthya&rsquo;s assistant is an AI, not a person, and Healthya is not a crisis service or an emergency response service.</p>
+    </div>
+
+    <h2 id="en-what">1. What the assistant is</h2>
+    <ul>
+      <li>The assistant you talk and type with in Healthya is an artificial intelligence. Everything it says is generated by an AI model; you are not talking with a human.</li>
+      <li>It is an AI companion: it remembers what you tell it and may speak first after a silence. AI companion chatbots may not be suitable for some minors. Healthya is for adults 18 and older and is not offered to anyone under 18.</li>
+      <li>It is not a doctor, a therapist or any other licensed professional, and what it says is not medical or mental-health treatment.</li>
+    </ul>
+
+    <h2 id="en-protocol">2. How the assistant responds to signs of suicide or self-harm</h2>
+    <p>The assistant runs under fixed instructions that we write. They tell it to do the following in voice and text conversation.</p>
+    <ul>
+      <li><strong>An ordinary heavy day.</strong> Feeling low, bored, lonely or worn out is part of ordinary life. The assistant is told to stay with you and keep talking, and not to answer an ordinary hard day with a phone number.</li>
+      <li><strong>Signs of danger.</strong> If you say that you want to die or disappear, that you see no reason to go on, or that you are hurting yourself or planning to, the assistant is told to take it seriously and stay with you. In that same reply it is told to tell you that a crisis line answers day and night and to give its number, to tell you that letting someone close to you know today would help, and &mdash; if you are in immediate danger &mdash; to tell you to call the emergency number now.</li>
+      <li><strong>The numbers are fixed by us, not made up by the AI.</strong> The crisis line is chosen from the country of the phone number you signed up with: in the United States, the 988 Suicide &amp; Crisis Lifeline (988); in South Korea, the suicide-prevention line (109). The emergency number is the one the app&rsquo;s emergency button uses for the country you are in (911 in the United States). The assistant is told to give only these numbers and never any other.</li>
+      <li><strong>If we cannot tell your country,</strong> the assistant is told not to say any phone number, to tell you that a crisis counselor and someone close to you can help today, and &mdash; if you are in immediate danger &mdash; to open the <em>Emergency first aid</em> screen and tell you to press the call button at its top, which brings up the emergency number for where you are.</li>
+    </ul>
+
+    <h2 id="en-other">3. Other safeguards in the app</h2>
+    <ul>
+      <li><strong>Emergency button.</strong> The <em>Emergency first aid</em> screen and its call button are always available, including from the home-screen widget. The button opens your phone&rsquo;s dialer; you place the call yourself.</li>
+      <li><strong>Mood trends in reports.</strong> When the mood trends in your reports show a signal that needs care, the report shows a box titled <em>If the hard days continue</em> with a button that calls the crisis line for your country.</li>
+      <li><strong>Symptom checks.</strong> When what you describe matches an emergency warning sign in our fixed list, the result tells you that it may need help right away and points you to the emergency call.</li>
+      <li><strong>What the assistant brings up.</strong> A memory that has been labelled as a crisis is never brought up again by the assistant on its own.</li>
+    </ul>
+
+    <h2 id="en-limits">4. Limits</h2>
+    <ul>
+      <li>The assistant can miss or misread what you say. Do not rely on it to recognize an emergency.</li>
+      <li>The assistant cannot call a crisis line, emergency services or your family for you, and a conversation with it does not alert anyone.</li>
+      <li>If you are worried about yourself or someone else, contact a crisis line, a healthcare professional or emergency services directly.</li>
+    </ul>
+
+    <h2 id="en-contact">5. Contact</h2>
+    <ul>
+      <li>Deeper Emptiness AI &mdash; <a href="mailto:hello@healthya.app">hello@healthya.app</a>. We cannot give crisis support or medical advice by email.</li>
+    </ul>
+    </article>
+
+    <!-- ===================== 한국어 ===================== -->
+    <article data-lang-block="ko">
+    <h1>Healthya AI 안전: 자해·위기 상황 대응</h1>
+    <p class="meta">적용 대상: Healthya 앱의 AI 도우미 · 최종 수정: 2026년 12월 5일</p>
+
+    <div class="callout warn">
+      <p><strong>지금 위험한 상황이라면 바로 911(미국) 또는 계신 나라의 응급 번호로 전화하세요.</strong> 미국에서는 언제든 <strong>988</strong>(988 Suicide &amp; Crisis Lifeline)로 전화하거나 문자를 보낼 수 있고, 한국에서는 자살예방 상담전화 <strong>109</strong>가 24시간 받습니다. Healthya 의 도우미는 사람이 아니라 AI 이며, Healthya 는 위기 상담 서비스나 응급 구조 서비스가 아닙니다.</p>
+    </div>
+
+    <h2 id="ko-what">1. 도우미는 무엇인가</h2>
+    <ul>
+      <li>Healthya 에서 말이나 글로 대화하는 도우미는 인공지능입니다. 도우미가 하는 말은 모두 AI 모델이 만든 것이며, 사람과 대화하시는 것이 아닙니다.</li>
+      <li>도우미는 AI 동반자입니다: 들려주신 이야기를 기억하고, 침묵이 이어지면 먼저 말을 걸 수 있습니다. AI 동반자 챗봇은 일부 미성년자에게 적합하지 않을 수 있습니다. Healthya 는 만 18세 이상 성인을 위한 서비스이며, 만 18세 미만에게 제공하지 않습니다.</li>
+      <li>도우미는 의사, 상담사, 그 밖의 어떤 면허 전문가도 아니며, 도우미의 말은 의학적·정신건강 치료가 아닙니다.</li>
+    </ul>
+
+    <h2 id="ko-protocol">2. 자살·자해 신호에 도우미가 대응하는 방식</h2>
+    <p>도우미는 당사가 정해 둔 지시에 따라 움직입니다. 그 지시는 음성·글 대화에서 도우미가 다음과 같이 하도록 정합니다.</p>
+    <ul>
+      <li><strong>평범하게 힘든 날.</strong> 기운이 없거나 심심하거나 외롭거나 지친 것은 평범한 삶의 일부입니다. 도우미는 곁에 머물며 대화를 이어 가고, 평범하게 힘든 하루에 전화번호를 내밀지 않도록 되어 있습니다.</li>
+      <li><strong>위험 신호.</strong> 죽고 싶다거나 사라지고 싶다고 하시거나, 살아갈 이유가 없다고 하시거나, 자신을 해치고 있거나 그럴 계획이라고 하시면, 도우미는 이를 무겁게 받아들이고 곁에 머물도록 되어 있습니다. 그리고 바로 그 답에서, 밤낮없이 받는 상담 전화가 있다는 것과 그 번호를 알리고, 오늘 가까운 사람에게 알리면 도움이 된다고 말하며, 지금 당장 위험하면 응급 번호로 바로 전화하라고 말하도록 되어 있습니다.</li>
+      <li><strong>번호는 AI 가 지어내지 않고 당사가 정해 둡니다.</strong> 상담 전화는 가입하신 전화번호의 나라로 정합니다: 미국은 988 Suicide &amp; Crisis Lifeline(988), 한국은 자살예방 상담전화(109). 응급 번호는 앱의 응급 버튼이 지금 계신 나라에 맞춰 쓰는 번호입니다(미국은 911). 도우미는 이 번호들만 말하고 다른 번호는 말하지 않도록 되어 있습니다.</li>
+      <li><strong>나라를 알 수 없으면,</strong> 도우미는 어떤 전화번호도 말하지 않고, 위기 상담원과 가까운 사람이 오늘 도울 수 있다고 말하며, 지금 당장 위험하면 <em>응급처치</em> 화면을 열어 맨 위의 전화 버튼을 누르시라고 말하도록 되어 있습니다. 그 버튼은 지금 계신 곳의 응급 번호를 띄웁니다.</li>
+    </ul>
+
+    <h2 id="ko-other">3. 앱의 다른 안전장치</h2>
+    <ul>
+      <li><strong>응급 버튼.</strong> <em>응급처치</em> 화면과 그 전화 버튼은 홈 화면 위젯을 포함해 언제든 쓸 수 있습니다. 버튼은 휴대폰의 전화 화면을 열 뿐이며, 통화는 직접 거셔야 합니다.</li>
+      <li><strong>리포트의 기분 흐름.</strong> 리포트의 기분 흐름에 살펴야 할 신호가 보이면, 리포트에 <em>힘든 날이 이어진다면</em> 상자와 함께 회원님 나라의 상담 전화로 거는 버튼이 나옵니다.</li>
+      <li><strong>증상 상담.</strong> 말씀하신 내용이 당사가 정해 둔 응급 신호 목록에 해당하면, 결과에서 지금 바로 도움이 필요해 보인다고 알리고 응급 전화로 안내합니다.</li>
+      <li><strong>도우미가 먼저 꺼내는 이야기.</strong> 위기로 표시된 기억은 도우미가 스스로 다시 꺼내지 않습니다.</li>
+    </ul>
+
+    <h2 id="ko-limits">4. 한계</h2>
+    <ul>
+      <li>도우미는 하신 말을 놓치거나 잘못 이해할 수 있습니다. 응급 상황을 알아차리는 일을 도우미에게 맡기지 마세요.</li>
+      <li>도우미는 회원님을 대신해 상담 전화나 응급 기관, 가족에게 연락할 수 없으며, 도우미와의 대화가 누구에게도 알림으로 가지 않습니다.</li>
+      <li>자신이나 다른 사람이 걱정되면 상담 전화, 의료 전문가, 응급 기관에 직접 연락하세요.</li>
+    </ul>
+
+    <h2 id="ko-contact">5. 문의</h2>
+    <ul>
+      <li>Deeper Emptiness AI &mdash; <a href="mailto:hello@healthya.app">hello@healthya.app</a>. 이메일로는 위기 상담이나 의료 상담을 해 드릴 수 없습니다.</li>
+    </ul>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <nav aria-label="Legal">
+      <a href="/"><span data-lang-block="en">Home</span><span data-lang-block="ko">홈</span></a>
+      <a href="/privacy-policy/"><span data-lang-block="en">Privacy policy</span><span data-lang-block="ko">개인정보 처리방침</span></a>
+      <a href="/terms-of-service/"><span data-lang-block="en">Terms of service</span><span data-lang-block="ko">이용약관</span></a>
+      <a href="/consumer-health-data/"><span data-lang-block="en">Consumer Health Data Privacy Policy</span><span data-lang-block="ko">소비자 건강정보 처리방침</span></a>
+      <a href="/ai-safety/"><span data-lang-block="en">AI safety</span><span data-lang-block="ko">AI 안전</span></a>
+      <a href="/account-deletion/"><span data-lang-block="en">Account deletion</span><span data-lang-block="ko">계정 삭제</span></a>
+      <a href="/help/"><span data-lang-block="en">Help &amp; contact</span><span data-lang-block="ko">도움말 · 문의</span></a>
+    </nav>
+    <span>Deeper Emptiness AI · <a href="mailto:hello@healthya.app">hello@healthya.app</a></span>
+  </footer>
+  <button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var params = new URLSearchParams(location.search);
+      var store = {
+        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      };
+      function setActive(attr, value) {
+        var nodes = document.querySelectorAll('[' + attr + ']');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].setAttribute('aria-pressed', nodes[i].getAttribute(attr) === value ? 'true' : 'false');
+        }
+      }
+      function applyTheme(mode) {
+        if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+        else root.removeAttribute('data-theme');
+        setActive('data-set-theme', mode);
+      }
+      var qpTheme = params.get('theme');
+      var themeMode = (qpTheme === 'light' || qpTheme === 'dark' || qpTheme === 'system')
+        ? qpTheme : (store.get('healthia-doc-theme') || 'system');
+      applyTheme(themeMode);
+      function browserLang() { return (navigator.language || 'en').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
+      function applyLang(l) { root.setAttribute('data-lang', l); root.setAttribute('lang', l); setActive('data-set-lang', l); }
+      var qpLang = params.get('lang');
+      var lang = (qpLang === 'ko' || qpLang === 'en') ? qpLang : (store.get('healthia-doc-lang') || browserLang());
+      applyLang(lang);
+      function wire(attr, key, apply) {
+        var nodes = document.querySelectorAll('[' + attr + ']');
+        for (var i = 0; i < nodes.length; i++) {
+          (function (node) { node.addEventListener('click', function () { var v = node.getAttribute(attr); store.set(key, v); apply(v); }); })(nodes[i]);
+        }
+      }
+      wire('data-set-theme', 'healthia-doc-theme', applyTheme);
+      wire('data-set-lang', 'healthia-doc-lang', applyLang);
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      // 앱은 ?theme= 를 붙여 웹뷰로 연다(packages/core legal-urls withLegalDocPreferences) — 그때는 홈페이지로 나가는 길을 감춘다
+      if (new URLSearchParams(location.search).has('theme')) root.setAttribute('data-embed', 'app');
+      var bar = document.querySelector('.progress');
+      var top = document.querySelector('.to-top');
+      top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      function article() { return document.querySelector('article[data-lang-block="' + (root.getAttribute('data-lang') === 'ko' ? 'ko' : 'en') + '"]'); }
+      function targets(a) {
+        var links = a.querySelectorAll('.toc a[href^="#"]'), out = [];
+        for (var i = 0; i < links.length; i++) {
+          var el = document.getElementById(links[i].getAttribute('href').slice(1));
+          if (el) out.push({ link: links[i], el: el });
+        }
+        return out;
+      }
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var h = document.documentElement.scrollHeight - innerHeight;
+        root.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : '0');
+        top.classList.toggle('show', scrollY > 900);
+        var a = article(); if (!a) return;
+        var list = targets(a), line = 120, current = null;
+        for (var i = 0; i < list.length; i++) if (list[i].el.getBoundingClientRect().top <= line) current = list[i].link;
+        for (var j = 0; j < list.length; j++) {
+          var on = list[j].link === current;
+          list[j].link.setAttribute('aria-current', on ? 'true' : 'false');
+          var li = list[j].link.closest('li');
+          if (li) li.classList.toggle('on', li.querySelector('a[aria-current="true"]') !== null);
+        }
+      }
+      function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      addEventListener('scroll', request, { passive: true });
+      addEventListener('resize', request);
+      document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-set-lang]')) setTimeout(request, 0); });
+      update();
+    })();
+  </script>
+</body>
+</html>
